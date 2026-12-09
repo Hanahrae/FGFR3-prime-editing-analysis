@@ -1,0 +1,7 @@
+group,label,dir,sample,layout
+Condition 2,Blastocyst 73,./fastq,73,join
+Condition 2,Blastocyst 74,./fastq,74,join
+Condition 2,Blastocyst 75,./fastq,75,join
+Condition 2,Blastocyst 76,./fastq,76,join
+Condition 2,Blastocyst 77,./fastq,77,join
+Condition 2,Blastocyst 78,./fastq,78,join
