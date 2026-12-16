@@ -14,7 +14,16 @@ of the RT template.
 This is the pipeline described under "Analysis of prime-editing efficiencies"
 in the Methods of the achondroplasia cynomolgus monkey paper. It produces
 Supplementary Tables 7 and 8 and underlies Fig. 2c,d, Fig. 3e, Fig. 4 and
-Extended Data Fig. 6.
+Supplementary Fig. 6.
+
+## System requirements
+
+| | |
+|---|---|
+| Operating systems | Any that runs Python 3.8 or later. Tested on Ubuntu 22.04 and macOS 14. |
+| Python | 3.8 or later. Tested on 3.9.18 and 3.13.18. |
+| Dependencies | `biopython` 1.79 or later (tested on 1.83 and 1.88). Nothing else beyond the Python standard library. |
+| Hardware | None beyond a normal desktop computer. The pipeline is single-threaded and holds one sample's reads in memory at a time; the libraries in this study peak below 1 GB. No GPU or cluster is required. |
 
 ## Install
 
@@ -24,8 +33,43 @@ There is nothing to install but the one dependency:
 pip install biopython
 ```
 
-Requires Python 3.8+. Clone the repository, or download `analysis.py` on its
-own and run it where it sits.
+Typical install time on a normal desktop computer: **under one minute** on a
+machine that already has Python; `biopython` is a single wheel.
+
+Clone the repository, or download `analysis.py` on its own and run it where it
+sits.
+
+## Demo
+
+A small simulated dataset is included so that the pipeline can be run end to
+end without downloading the sequencing data. It holds 2,000 read pairs drawn
+from the 226-bp reference amplicon in known proportions, with a 0.1% per-base
+error rate.
+
+```bash
+python analysis.py --manifest demo/demo_manifest.csv --out_dir demo/results
+```
+
+Expected run time on a normal desktop computer: **about 1 second**.
+
+Expected output, written to `demo/results/editing_summary.csv`:
+
+| column | value | simulated truth |
+|---|---|---|
+| `edit_total` | 48.971 | 50 |
+| `edit_precise` | 38.889 | 40 |
+| `edit_plus1T` | 10.082 | 10 |
+| `edit_plus_indel` | 0.000 | 0 |
+| `indel_only` | 4.990 | 5 |
+| `unmodified` | 45.988 | 45 |
+| `other` | 0.051 | 0 |
+| `detection_limit` | 0.154 | — |
+| `edited_call` | True | — |
+
+The small departures from the simulated proportions are the simulated
+sequencing error, which moves a few reads into `other` and across the class
+boundaries. Values are reproducible: the dataset is fixed, not generated at
+run time.
 
 ## Quickstart
 
@@ -180,7 +224,7 @@ needs looking at, not that it carries an unusual edit.
 ## Data
 
 The sequencing data analysed by this pipeline are deposited in the NCBI
-Sequence Read Archive under accession `[PRJNA…]`.
+Sequence Read Archive under BioProject accession `PRJNA1577975`.
 
 ## License
 
